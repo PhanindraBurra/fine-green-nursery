@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Gallery — Fine Green Exports Nursery</title>
+  <meta name="description" content="Visual tour of Fine Green Exports Nursery in Kadiyam Mandal — giant baobab specimens, crimson Acalypha foliage, Foxtail palms, cloud-pruned Ficus bonsai, and export container loading." />
+  <link rel="icon" type="image/jpeg" href="assets/images/fg-logo.jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="gallery" data-header="over-dark">
+
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="assets/images/hero-grand-canopy.jpg" alt="Lush botanical avenue" />
+    </div>
+    <div class="page-hero-inner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html" data-nav>Home</a>
+        <span class="sep">/</span>
+        <span>Gallery</span>
+      </nav>
+      <h1>Farm &amp; Specimen <em>Gallery</em></h1>
+      <p>Step inside our Veeravaram Road nursery rows — real specimen photographs, foliage beds, palms, loading operations, and landscape inspiration.</p>
+    </div>
+    <div class="page-hero-stripe"></div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="filter-bar-wrap" style="justify-content:center" data-reveal="up">
+        <div class="filter-pills" id="galleryFilters">
+          <button type="button" class="filter-pill active" data-gcat="all">All Photos</button>
+          <button type="button" class="filter-pill" data-gcat="farm">Entrance &amp; Farm</button>
+          <button type="button" class="filter-pill" data-gcat="specimen">Specimen Trees</button>
+          <button type="button" class="filter-pill" data-gcat="foliage">Palms &amp; Foliage</button>
+          <button type="button" class="filter-pill" data-gcat="export">Loading &amp; Exports</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button type="button" class="icon-close lb-close" id="lbClose" aria-label="Close lightbox">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="lightbox-img-wrap">
+      <img src="" alt="" id="lbImg" />
+    </div>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div class="lightbox-caption">
+      <strong id="lbTitle"></strong>
+      <span id="lbCaption"></span>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('galleryGrid');
+      const pills = document.querySelectorAll('#galleryFilters .filter-pill');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbCaption = document.getElementById('lbCaption');
+
+      let currentCat = 'all';
+      let visibleItems = [];
+      let currentIdx = 0;
+
+      function renderGallery() {
+        visibleItems = window.FG_DATA.gallery.filter(item => currentCat === 'all' || item.category === currentCat);
+        grid.innerHTML = visibleItems.map((item, idx) => `
+          <figure class="gallery-item" data-idx="${idx}" data-reveal="up" data-delay="${(idx % 3) * 60}">
+            <div style="overflow:hidden;${item.cropWm ? 'aspect-ratio:3/4;' : ''}">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" class="${item.cropWm ? 'crop-bottom-wm' : ''}" />
+            </div>
+            <figcaption class="gallery-caption">
+              <strong>${item.title}</strong>
+              <span>${item.catLabel}</span>
+            </figcaption>
+          </figure>
+        `).join('');
+
+        grid.querySelectorAll('.gallery-item').forEach(el => {
+          el.addEventListener('click', () => openLightbox(parseInt(el.dataset.idx, 10)));
+        });
+        window.refreshFGReveals?.();
+      }
+
+      function openLightbox(idx) {
+        currentIdx = (idx + visibleItems.length) % visibleItems.length;
+        const item = visibleItems[currentIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbImg.style.clipPath = 'none';
+        if (item.cropWm) {
+          lbImg.style.transform = 'scale(1.12)';
+          lbImg.style.transformOrigin = 'center top';
+        } else {
+          lbImg.style.transform = 'none';
+          lbImg.style.transformOrigin = 'center center';
+        }
+        lbTitle.textContent = item.title;
+        lbCaption.textContent = item.caption;
+        lb.classList.add('open');
+      }
+
+      pills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.gcat;
+          pills.forEach(b => b.classList.toggle('active', b === btn));
+          renderGallery();
+        });
+      });
+
+      document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+      document.getElementById('lbPrev').addEventListener('click', () => openLightbox(currentIdx - 1));
+      document.getElementById('lbNext').addEventListener('click', () => openLightbox(currentIdx + 1));
+      lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      });
+
+      renderGallery();
+    });
+  </script>
+</body>
+</html>

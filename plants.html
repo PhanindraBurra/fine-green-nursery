@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Catalog — Fine Green Exports Nursery</title>
+  <meta name="description" content="Browse wholesale specimen trees, cloud-pruned Ficus bonsai, Foxtail & Areca palms, crimson Acalypha foliage, flowering avenue trees, fruit trees, and nursery supplies." />
+  <link rel="icon" type="image/jpeg" href="assets/images/fg-logo.jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="plants" data-header="over-dark">
+
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="assets/images/hero-crimson-heritage.jpg" alt="Rows of nursery plants and foliage" />
+    </div>
+    <div class="page-hero-inner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html" data-nav>Home</a>
+        <span class="sep">/</span>
+        <span>Plant Catalog</span>
+      </nav>
+      <h1>Botanical <em>Catalog</em></h1>
+      <p>Explore our wholesale nursery stock cultivated in Kadiyam Mandal. Add species directly to your Quote List to request custom bulk pricing and loading plans.</p>
+    </div>
+    <div class="page-hero-stripe"></div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="filter-bar-wrap" data-reveal="up">
+        <div class="filter-pills" id="plantFilters" role="tablist" aria-label="Plant categories">
+          <button type="button" class="filter-pill active" data-cat="all">All Stock</button>
+          <button type="button" class="filter-pill" data-cat="specimen">Specimen &amp; Bonsai</button>
+          <button type="button" class="filter-pill" data-cat="palms">Palms</button>
+          <button type="button" class="filter-pill" data-cat="flowering">Flowering Trees</button>
+          <button type="button" class="filter-pill" data-cat="foliage">Foliage &amp; Shrubs</button>
+          <button type="button" class="filter-pill" data-cat="fruit">Fruit Trees</button>
+          <button type="button" class="filter-pill" data-cat="supplies">Supplies</button>
+        </div>
+
+        <label class="search-box">
+          <span class="sr-only">Search plants</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="plantSearch" placeholder="Search species, palms, bonsai..." />
+        </label>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:0.9rem;color:var(--fg-muted)">
+        <span id="catalogCount">Showing all varieties</span>
+        <span style="color:var(--fg-green);font-weight:700">Tip: Click "Details" for care &amp; sizing specs</span>
+      </div>
+
+      <div class="plant-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-pad-sm" style="padding-bottom:96px">
+    <div class="container">
+      <div class="cta-banner" data-reveal="scale">
+        <img src="assets/images/banner-botanical-dark.jpg" alt="" class="cta-banner-bg" aria-hidden="true" />
+        <div class="cta-banner-inner">
+          <div class="cta-banner-text">
+            <div class="eyebrow eyebrow-light">Looking for a Custom BOQ?</div>
+            <h2>Need a specific tree size or <em>bulk variety</em>?</h2>
+            <p>Kadiyam offers vast surrounding cultivation — share your exact plant schedule and our team will source, condition, and dispatch everything in one consolidated load.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="contact.html#quoteForm" class="btn btn-white" data-nav>Submit Custom Requirement</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('catalogGrid');
+      const countEl = document.getElementById('catalogCount');
+      const searchInput = document.getElementById('plantSearch');
+      const pills = document.querySelectorAll('#plantFilters .filter-pill');
+      const params = new URLSearchParams(location.search);
+      let activeCat = params.get('cat') || 'all';
+      let query = '';
+
+      function setActivePill() {
+        pills.forEach(btn => btn.classList.toggle('active', btn.dataset.cat === activeCat));
+      }
+
+      function render() {
+        const list = window.FG_DATA.plants.filter(p => {
+          const catOk = activeCat === 'all' || p.category === activeCat;
+          const q = query.trim().toLowerCase();
+          const qOk = !q || p.name.toLowerCase().includes(q) || p.botanical.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        countEl.textContent = `Showing ${list.length} of ${window.FG_DATA.plants.length} varieties`;
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:2.4rem;margin-bottom:8px">🌱</div>
+              <h3 style="font-family:var(--font-serif);font-size:1.8rem;margin-bottom:6px">No matching plants found</h3>
+              <p style="color:var(--fg-muted);margin-bottom:18px">Try clearing your search or contact us for custom Kadiyam sourcing.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="resetFilterBtn">Reset Filters</button>
+            </div>
+          `;
+          document.getElementById('resetFilterBtn')?.addEventListener('click', () => {
+            activeCat = 'all'; query = ''; searchInput.value = ''; setActivePill(); render();
+          });
+          return;
+        }
+
+        grid.innerHTML = list.map((p, i) => window.buildPlantCard(p, (i % 3) * 70)).join('');
+        window.refreshFGReveals?.();
+      }
+
+      pills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          setActivePill();
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', e => {
+        query = e.target.value;
+        render();
+      });
+
+      setActivePill();
+      render();
+    });
+  </script>
+</body>
+</html>

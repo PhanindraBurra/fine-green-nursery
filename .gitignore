@@ -1,0 +1,10 @@
+# Ignore OS & editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Raw unorganized source drops (clean renamed copies live in assets/images/)
+logo.jpeg
+unnamed.webp
+unnamed (*.webp
