@@ -636,6 +636,58 @@
     requestAnimationFrame(frame);
   }
 
+  /* Smooth Scrolling Banner Carousel (Index Page) */
+  function initBannerCarousel() {
+    const carousel = document.getElementById('bannerCarousel');
+    const track = document.getElementById('bannerTrack');
+    const dotsWrap = document.getElementById('bannerDots');
+    if (!carousel || !track) return;
+
+    const slides = track.querySelectorAll('.banner-slide');
+    const dots = dotsWrap ? dotsWrap.querySelectorAll('.banner-dot') : [];
+    const prevBtn = document.getElementById('bannerPrev');
+    const nextBtn = document.getElementById('bannerNext');
+    let idx = 0;
+    let timer = null;
+    let touchStartX = 0;
+    let paused = false;
+
+    const update = (next) => {
+      idx = (next + slides.length) % slides.length;
+      track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+
+    const startAuto = () => {
+      clearInterval(timer);
+      if (paused || slides.length < 2) return;
+      timer = setInterval(() => update(idx + 1), 4500);
+    };
+
+    prevBtn?.addEventListener('click', () => { update(idx - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { update(idx + 1); startAuto(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { update(i); startAuto(); }));
+
+    carousel.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
+    carousel.addEventListener('mouseleave', () => { paused = false; startAuto(); });
+
+    carousel.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+      paused = true;
+      clearInterval(timer);
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) update(dx < 0 ? idx + 1 : idx - 1);
+      paused = false;
+      startAuto();
+    }, { passive: true });
+
+    update(0);
+    startAuto();
+  }
+
   /* Hero Multi-Scene Banner Switcher */
   function initHeroSlider() {
     const slides = document.querySelectorAll('.hero-slide');
@@ -748,6 +800,7 @@
     injectChrome();
     bindGlobalEvents();
     window.FG_BASKET.syncUI();
+    initBannerCarousel();
     initHeroParticles();
     initHeroSlider();
     initScrollReveals();

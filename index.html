@@ -8,137 +8,104 @@
   <link rel="icon" type="image/jpeg" href="assets/images/fg-logo.jpeg" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body data-page="home" data-header="over-dark">
+<body data-page="home" data-header="solid">
 
   <!-- ======================================================================
-       SIGNATURE LOGO-MATCHED ANIMATED HERO BANNER
+       OFFICIAL FINE GREEN BANNER + SCROLLING IMAGES CAROUSEL
        ====================================================================== -->
-  <section class="hero" aria-label="Fine Green Exports Nursery Hero Banner">
-    <div class="hero-slides">
-      <div class="hero-slide active">
-        <img src="assets/images/hero-grand-canopy.jpg" alt="Fine Green nursery avenue with cloud-pruned Ficus bonsai, Baobab bottle tree, Foxtail palms and crimson Acalypha foliage" />
+  <section class="banner-hero-section" aria-label="Fine Green Exports Nursery Banner Carousel">
+    <div class="banner-carousel" id="bannerCarousel">
+      <div class="banner-track" id="bannerTrack">
+        <!-- Slide 1: User's Official Uploaded Banner (100% Uncropped & Clear) -->
+        <div class="banner-slide official-slide">
+          <img src="assets/images/fg-main-banner.jpg" alt="Fine Green Exports Nursery Official Banner — Kadiyam, Andhra Pradesh — Flowering Plants, Fruit Plants, Palm Plants, Ornamental Plants, Landscaping Plants, Specimen Trees" />
+        </div>
+
+        <!-- Slide 2: Grand Canopy Avenue -->
+        <div class="banner-slide">
+          <img src="assets/images/hero-grand-canopy.jpg" alt="Fine Green nursery avenue with sculpted Ficus bonsai, Baobab bottle tree, Foxtail palms and crimson Acalypha foliage" />
+          <div class="banner-slide-caption">
+            <span class="cap-kicker">Direct Farm · Kadiyam, AP</span>
+            <h2>Sculpted Specimens &amp; Grand Canopy Avenues</h2>
+            <p>Cloud-pruned Ficus bonsai, monumental baobabs &amp; Foxtail palms ready for landscape delivery.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3: Real Crimson Acalypha Rows -->
+        <div class="banner-slide">
+          <img src="assets/images/crimson-acalypha-rows.webp" alt="Lush wholesale rows of crimson red Acalypha foliage at Fine Green Exports Nursery" />
+          <div class="banner-slide-caption">
+            <span class="cap-kicker">Signature Wholesale Beds</span>
+            <h2>Vibrant Crimson Acalypha &amp; Ornamental Foliage</h2>
+            <p>Bulk nursery-grown color beds matching our brand identity for borders, resorts &amp; medians.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4: Real Foxtail & Areca Palms -->
+        <div class="banner-slide">
+          <img src="assets/images/foxtail-areca-palms.webp" alt="Tall Foxtail and Areca ornamental palms in grow bags" />
+          <div class="banner-slide-caption">
+            <span class="cap-kicker">Export Favorites</span>
+            <h2>Foxtail, Royal &amp; Areca Ornamental Palms</h2>
+            <p>Healthy grow-bagged palms acclimated for pan-India landscapes and Gulf climates.</p>
+          </div>
+        </div>
+
+        <!-- Slide 5: Real Farm Entrance & Baobab -->
+        <div class="banner-slide">
+          <img src="assets/images/nursery-entrance-sign.webp" alt="Fine Green Exports Nursery signboard and giant bottle tree on Veeravaram Road, Kadiyam" />
+          <div class="banner-slide-caption">
+            <span class="cap-kicker">Visit Veeravaram Road</span>
+            <h2>Survey No. 39, Kadiyapulanka – 533126</h2>
+            <p>Est. 2017 · Call +91 99401 79003 or +91 73052 50503 to walk through our rows.</p>
+          </div>
+        </div>
+
+        <!-- Slide 6: Real Container Export Truck -->
+        <div class="banner-slide">
+          <img src="assets/images/export-container-truck.webp" alt="Container truck loading live specimen trees at Fine Green Exports Nursery" />
+          <div class="banner-slide-caption">
+            <span class="cap-kicker">Global &amp; Pan-India Logistics</span>
+            <h2>Direct Farm Loading &amp; UAE Container Exports</h2>
+            <p>Shipped via Hyderabad ICD to Jebel Ali with our sister concern in Dubai &amp; Ras Al Khaimah.</p>
+          </div>
+        </div>
       </div>
-      <div class="hero-slide">
-        <img src="assets/images/hero-crimson-heritage.jpg" alt="Rows of deep crimson Acalypha foliage and emerald topiary globes inside Fine Green nursery" />
-      </div>
-      <div class="hero-slide">
-        <img src="assets/images/hero-resort-landscape.jpg" alt="Luxury tropical landscape showcasing palms, multi-trunk Ficus trees, and flowering avenue trees" />
+
+      <!-- Prev / Next Scrolling Controls -->
+      <button type="button" class="banner-nav-btn banner-prev" id="bannerPrev" aria-label="Previous banner slide">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="banner-nav-btn banner-next" id="bannerNext" aria-label="Next banner slide">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <!-- Indicator Dots -->
+      <div class="banner-dots" id="bannerDots" role="tablist" aria-label="Banner slides">
+        <button type="button" class="banner-dot active" aria-label="Slide 1: Official Banner"></button>
+        <button type="button" class="banner-dot" aria-label="Slide 2: Grand Canopy"></button>
+        <button type="button" class="banner-dot" aria-label="Slide 3: Crimson Foliage"></button>
+        <button type="button" class="banner-dot" aria-label="Slide 4: Ornamental Palms"></button>
+        <button type="button" class="banner-dot" aria-label="Slide 5: Farm Entrance"></button>
+        <button type="button" class="banner-dot" aria-label="Slide 6: Global Exports"></button>
       </div>
     </div>
 
-    <div class="hero-overlay"></div>
-    <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+    <!-- Compact Quick Search & Action Strip Under Banner -->
+    <div class="banner-action-bar">
+      <div class="container">
+        <div class="banner-action-inner">
+          <form class="home-quick-search" action="plants.html" method="get" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="Search plants (e.g. Baobab, Palm, Ficus, Mango)..." aria-label="Search plants" />
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+          </form>
 
-    <div class="hero-grid">
-      <!-- Left Editorial Column -->
-      <div class="hero-copy">
-        <div class="hero-badge" data-reveal="up">
-          <span class="dot"></span>
-          <span>Wholesale Nursery · Kadiyam, Andhra Pradesh · Est. 2017</span>
-        </div>
-
-        <div class="hero-tagline-serif" data-reveal="up" data-delay="80">plants feed the soul</div>
-
-        <h1 class="hero-title">
-          <span class="line-mask"><span class="line-inner"><span class="fg-green-hi">Fine</span> <span class="fg-red-hi">Green</span></span></span>
-          <span class="line-mask"><span class="line-inner">Exports</span></span>
-          <span class="line-mask"><span class="line-inner">Nursery</span></span>
-        </h1>
-
-        <div class="hero-rule" data-reveal="left" data-delay="220">
-          <span class="seg-green"></span>
-          <span class="seg-red"></span>
-        </div>
-
-        <p class="hero-desc" data-reveal="up" data-delay="260">
-          Cultivating monumental baobabs, sculpted Ficus bonsai, ornamental palms, flowering avenues, and vibrant crimson foliage — supplying fellow nurseries, landscape architects, resorts, and global export partners across India and the UAE.
-        </p>
-
-        <div class="hero-ctas" data-reveal="up" data-delay="340">
-          <a href="plants.html" class="btn btn-primary" data-nav>
-            Explore Plant Catalog
-            <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="contact.html#quoteForm" class="btn btn-crimson" data-nav>
-            Request Bulk Quote
-          </a>
-          <a href="exports.html" class="btn btn-outline-light" data-nav>
-            Global Exports
-          </a>
-        </div>
-
-        <div class="hero-meta-strip" data-reveal="up" data-delay="420">
-          <div class="hero-meta-item">
-            <strong>4.6 ★</strong>
-            <span>Google Rated (9 Reviews)</span>
-          </div>
-          <div class="hero-meta-item">
-            <strong>Pan-India & UAE</strong>
-            <span>Container & Fleet Logistics</span>
-          </div>
-          <div class="hero-meta-item">
-            <strong>Direct Farm</strong>
-            <span>Veeravaram Rd, Kadiyapulanka</span>
+          <div class="banner-quick-ctas">
+            <a href="plants.html" class="btn btn-outline btn-sm" data-nav>Browse All Plants</a>
+            <a href="contact.html#quoteForm" class="btn btn-crimson btn-sm" data-nav>Get Bulk Quote</a>
           </div>
         </div>
-      </div>
-
-      <!-- Right Floating Brand Logo Crest Stage -->
-      <div class="hero-crest-stage" data-reveal="scale" data-delay="220">
-        <div class="hero-crest-card" data-tilt>
-          <div class="crest-ring" aria-hidden="true"></div>
-          <div class="crest-logo-frame">
-            <img src="assets/images/fg-logo.jpeg" alt="Fine Green Exports Nursery Official FG Monogram Logo" style="width:210px;height:auto;mix-blend-mode:multiply;margin-bottom:8px" />
-            <div class="crest-brand-name">Fine <span>Green</span> Exports Nursery</div>
-          </div>
-
-          <div class="crest-stats">
-            <div class="crest-stat">
-              <strong>Est. 2017</strong>
-              <span>Horticulture Heritage</span>
-            </div>
-            <div class="crest-stat red">
-              <strong>Export Ready</strong>
-              <span>Jebel Ali & Pan-India</span>
-            </div>
-          </div>
-
-          <div class="crest-preview-strip">
-            <div class="crest-thumbs" aria-hidden="true">
-              <img src="assets/images/baobab-specimen.webp" alt="" />
-              <img src="assets/images/crimson-acalypha-rows.webp" alt="" />
-              <img src="assets/images/foxtail-areca-palms.webp" alt="" />
-              <img src="assets/images/ficus-bonsai-loading.webp" alt="" />
-            </div>
-            <a href="gallery.html" class="crest-preview-link" data-nav>
-              Tour Farm
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hero Banner Scene Switcher & Scroll Indicator -->
-    <div class="hero-controls">
-      <div class="hero-dots" role="tablist" aria-label="Banner scenes">
-        <button type="button" class="hero-dot-btn active" role="tab">
-          <span>01 Grand Canopy</span>
-          <span class="dot-bar"></span>
-        </button>
-        <button type="button" class="hero-dot-btn" role="tab">
-          <span>02 Crimson Foliage</span>
-          <span class="dot-bar"></span>
-        </button>
-        <button type="button" class="hero-dot-btn" role="tab">
-          <span>03 Landscape Vision</span>
-          <span class="dot-bar"></span>
-        </button>
-      </div>
-
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll to explore</span>
-        <span class="mouse-icon"></span>
       </div>
     </div>
   </section>

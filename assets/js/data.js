@@ -19,7 +19,7 @@ window.FG_DATA = {
     phoneGM: "+91 73052 50503",
     phoneGMRaw: "917305250503",
     email: "finegreenexportsnursery@gmail.com",
-    website: "www.finegreenexports.com",
+    website: "fine-green-nursery.vercel.app",
     instagram: "https://www.instagram.com/finegreenexports/",
     instagramHandle: "@finegreenexports",
     addressLine1: "Survey No. 39, Kadiyam to Veeravaram Road",
@@ -50,6 +50,7 @@ window.FG_DATA = {
     {
       id: "baobab-bottle-tree",
       name: "Giant Bottle / Baobab Tree",
+      keywords: ["baobab", "bottle", "specimen", "landmark", "resort", "big tree", "mature", "giant", "adansonia", "bonsai"],
       botanical: "Adansonia digitata / Specimen",
       category: "specimen",
       categoryLabel: "Specimen & Bonsai",
@@ -66,6 +67,7 @@ window.FG_DATA = {
     {
       id: "cloud-pruned-ficus",
       name: "Multi-Trunk Ficus Bonsai",
+      keywords: ["ficus", "bonsai", "cloud", "pruned", "sculpted", "multi trunk", "landscape", "specimen", "hotel", "export"],
       botanical: "Ficus microcarpa / Sculpted",
       category: "specimen",
       categoryLabel: "Specimen & Bonsai",
@@ -82,6 +84,7 @@ window.FG_DATA = {
     {
       id: "standard-ficus-topiary",
       name: "Standard Ficus Topiary Tree",
+      keywords: ["ficus", "topiary", "standard", "grafted", "potted", "avenue", "benjamina", "round", "driveway", "green"],
       botanical: "Ficus benjamina / Grafted",
       category: "specimen",
       categoryLabel: "Specimen & Bonsai",
@@ -99,6 +102,7 @@ window.FG_DATA = {
     {
       id: "foxtail-palm",
       name: "Foxtail Palm",
+      keywords: ["foxtail", "palm", "tropical", "avenue", "export", "uae", "wodyetia", "outdoor", "resort", "grow bag"],
       botanical: "Wodyetia bifurcata",
       category: "palms",
       categoryLabel: "Ornamental Palms",
@@ -115,6 +119,7 @@ window.FG_DATA = {
     {
       id: "areca-palm",
       name: "Areca Golden Cane Palm",
+      keywords: ["areca", "palm", "golden", "cane", "indoor", "balcony", "privacy", "hedge", "dypsis", "screening"],
       botanical: "Dypsis lutescens",
       category: "palms",
       categoryLabel: "Ornamental Palms",
@@ -131,6 +136,7 @@ window.FG_DATA = {
     {
       id: "royal-palm",
       name: "Royal Avenue Palm",
+      keywords: ["royal", "palm", "avenue", "bottle", "tall", "roystonea", "campus", "highway", "resort"],
       botanical: "Roystonea regia",
       category: "palms",
       categoryLabel: "Ornamental Palms",
@@ -147,6 +153,7 @@ window.FG_DATA = {
     {
       id: "crimson-acalypha",
       name: "Crimson Acalypha Foliage",
+      keywords: ["acalypha", "crimson", "red", "maroon", "burgundy", "foliage", "shrub", "hedge", "border", "leaf", "copper"],
       botanical: "Acalypha wilkesiana",
       category: "foliage",
       categoryLabel: "Foliage & Shrubs",
@@ -163,6 +170,7 @@ window.FG_DATA = {
     {
       id: "lagerstroemia-speciosa",
       name: "Pride of India (Jarul)",
+      keywords: ["lagerstroemia", "jarul", "purple", "lilac", "pink", "flower", "flowering", "avenue", "tree", "bloom", "pride"],
       botanical: "Lagerstroemia speciosa",
       category: "flowering",
       categoryLabel: "Flowering Trees",
@@ -179,6 +187,7 @@ window.FG_DATA = {
     {
       id: "cassia-fistula-white",
       name: "White Shower Tree",
+      keywords: ["cassia", "fistula", "white", "shower", "flower", "flowering", "tree", "bloom", "rare", "ornamental"],
       botanical: "Cassia fistula (White Variant)",
       category: "flowering",
       categoryLabel: "Flowering Trees",
@@ -195,6 +204,7 @@ window.FG_DATA = {
     {
       id: "odollam-rubra",
       name: "Odollam Rubra Flowering Tree",
+      keywords: ["odollam", "rubra", "cerbera", "red", "pink", "flower", "flowering", "ornamental", "coastal", "tree"],
       botanical: "Cerbera odollam var. rubra",
       category: "flowering",
       categoryLabel: "Flowering Trees",
@@ -211,6 +221,7 @@ window.FG_DATA = {
     {
       id: "spider-lily",
       name: "Spider Lily Accent Plant",
+      keywords: ["spider", "lily", "white", "flower", "hymenocallis", "groundcover", "border", "pool", "shrub", "fragrant"],
       botanical: "Hymenocallis littoralis",
       category: "foliage",
       categoryLabel: "Foliage & Shrubs",
@@ -227,6 +238,7 @@ window.FG_DATA = {
     {
       id: "mango-mature",
       name: "Mature Grafted Mango Tree",
+      keywords: ["mango", "fruit", "fruiting", "grafted", "orchard", "farm", "mangifera", "tree", "big"],
       botanical: "Mangifera indica",
       category: "fruit",
       categoryLabel: "Fruit Trees",
@@ -243,6 +255,7 @@ window.FG_DATA = {
     {
       id: "water-apple",
       name: "Water Apple (Rose Apple)",
+      keywords: ["water apple", "rose apple", "fruit", "fruiting", "syzygium", "jamrul", "kitchen", "garden", "tree"],
       botanical: "Syzygium aqueum",
       category: "fruit",
       categoryLabel: "Fruit Trees",
@@ -260,6 +273,7 @@ window.FG_DATA = {
     {
       id: "garden-essentials",
       name: "Pots, Soil, Compost & Seeds",
+      keywords: ["pots", "planters", "ceramic", "soil", "compost", "seeds", "mushroom", "spawn", "supplies", "fertilizer", "garden"],
       botanical: "Nursery & Horticulture Supplies",
       category: "supplies",
       categoryLabel: "Garden Supplies",

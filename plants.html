@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plant Catalog — Fine Green Exports Nursery</title>
-  <meta name="description" content="Browse wholesale specimen trees, cloud-pruned Ficus bonsai, Foxtail & Areca palms, crimson Acalypha foliage, flowering avenue trees, fruit trees, and nursery supplies." />
+  <meta name="description" content="Search and browse wholesale specimen trees, cloud-pruned Ficus bonsai, Foxtail & Areca palms, crimson Acalypha foliage, flowering avenue trees, fruit trees, and nursery supplies." />
   <link rel="icon" type="image/jpeg" href="assets/images/fg-logo.jpeg" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
@@ -21,14 +21,43 @@
         <span>Plant Catalog</span>
       </nav>
       <h1>Botanical <em>Catalog</em></h1>
-      <p>Explore our wholesale nursery stock cultivated in Kadiyam Mandal. Add species directly to your Quote List to request custom bulk pricing and loading plans.</p>
+      <p>Type any plant name, color, flower, fruit, or palm to find matching stock instantly — and add species to your Quote List for wholesale pricing.</p>
     </div>
     <div class="page-hero-stripe"></div>
   </section>
 
   <section class="section-pad">
     <div class="container">
-      <div class="filter-bar-wrap" data-reveal="up">
+      <!-- Prominent Instant Plant Search Bar + Autocomplete Dropdown -->
+      <div class="plant-search-panel" data-reveal="up">
+        <div class="plant-search-combo">
+          <div class="plant-search-input-wrap" role="search">
+            <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="plantSearch" autocomplete="off" placeholder="Search plants by name, botanical name, type, color (e.g. Mango, Palm, Bonsai, Red)..." aria-label="Search plants" />
+            <button type="button" class="plant-search-clear" id="searchClearBtn" aria-label="Clear search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="searchGoBtn">Search</button>
+          </div>
+
+          <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Matching plants"></div>
+        </div>
+
+        <div class="popular-searches">
+          <span style="font-weight:700">Popular:</span>
+          <button type="button" class="popular-tag" data-quick="Baobab">Baobab</button>
+          <button type="button" class="popular-tag" data-quick="Ficus">Ficus Bonsai</button>
+          <button type="button" class="popular-tag" data-quick="Palm">Palms</button>
+          <button type="button" class="popular-tag" data-quick="Acalypha">Crimson Acalypha</button>
+          <button type="button" class="popular-tag" data-quick="Mango">Mango</button>
+          <button type="button" class="popular-tag" data-quick="Flower">Flowering Trees</button>
+          <button type="button" class="popular-tag" data-quick="Fruit">Fruit Plants</button>
+          <button type="button" class="popular-tag" data-quick="Soil">Pots &amp; Soil</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-bar-wrap" data-reveal="up" style="margin-bottom:22px">
         <div class="filter-pills" id="plantFilters" role="tablist" aria-label="Plant categories">
           <button type="button" class="filter-pill active" data-cat="all">All Stock</button>
           <button type="button" class="filter-pill" data-cat="specimen">Specimen &amp; Bonsai</button>
@@ -38,17 +67,11 @@
           <button type="button" class="filter-pill" data-cat="fruit">Fruit Trees</button>
           <button type="button" class="filter-pill" data-cat="supplies">Supplies</button>
         </div>
-
-        <label class="search-box">
-          <span class="sr-only">Search plants</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="plantSearch" placeholder="Search species, palms, bonsai..." />
-        </label>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:0.9rem;color:var(--fg-muted)">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:24px;font-size:0.9rem;color:var(--fg-muted)">
         <span id="catalogCount">Showing all varieties</span>
-        <span style="color:var(--fg-green);font-weight:700">Tip: Click "Details" for care &amp; sizing specs</span>
+        <span style="color:var(--fg-green);font-weight:700">Tip: Click &ldquo;Details&rdquo; for care &amp; sizing specs</span>
       </div>
 
       <div class="plant-grid" id="catalogGrid"></div>
@@ -82,41 +105,105 @@
       const grid = document.getElementById('catalogGrid');
       const countEl = document.getElementById('catalogCount');
       const searchInput = document.getElementById('plantSearch');
+      const clearBtn = document.getElementById('searchClearBtn');
+      const goBtn = document.getElementById('searchGoBtn');
+      const suggestionsBox = document.getElementById('searchSuggestions');
       const pills = document.querySelectorAll('#plantFilters .filter-pill');
+      const quickTags = document.querySelectorAll('[data-quick]');
       const params = new URLSearchParams(location.search);
+
       let activeCat = params.get('cat') || 'all';
-      let query = '';
+      let query = params.get('q') || '';
+
+      if (query) {
+        searchInput.value = query;
+        clearBtn.classList.add('show');
+      }
+
+      function matchesQuery(p, qRaw) {
+        const q = qRaw.trim().toLowerCase();
+        if (!q) return true;
+        const haystack = [
+          p.name, p.botanical, p.desc, p.categoryLabel, p.use, p.height,
+          (p.keywords || []).join(' ')
+        ].join(' ').toLowerCase();
+        return q.split(/\s+/).every(token => haystack.includes(token));
+      }
 
       function setActivePill() {
         pills.forEach(btn => btn.classList.toggle('active', btn.dataset.cat === activeCat));
       }
 
+      function renderSuggestions() {
+        const q = query.trim();
+        if (!q) {
+          suggestionsBox.classList.remove('open');
+          suggestionsBox.innerHTML = '';
+          return;
+        }
+        const hits = window.FG_DATA.plants.filter(p => matchesQuery(p, q)).slice(0, 6);
+        if (!hits.length) {
+          suggestionsBox.innerHTML = `
+            <div style="padding:16px;text-align:center;font-size:0.9rem;color:var(--fg-muted)">
+              No instant match for "<strong style="color:var(--fg-ink)">${q.replace(/</g,'&lt;')}</strong>" — try requesting it in our custom BOQ form.
+            </div>`;
+        } else {
+          suggestionsBox.innerHTML = hits.map(p => `
+            <button type="button" class="suggest-item" role="option" data-pick-plant="${p.id}">
+              <img src="${p.image}" alt="${p.name}" class="${p.cropWm ? 'crop-bottom-wm' : ''}" />
+              <div>
+                <strong>${p.name}</strong>
+                <span>${p.botanical} · ${p.height}</span>
+              </div>
+              <span class="suggest-cat">${p.categoryLabel}</span>
+            </button>
+          `).join('');
+          suggestionsBox.querySelectorAll('[data-pick-plant]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.pickPlant;
+              const picked = window.FG_DATA.plants.find(x => x.id === id);
+              if (picked) {
+                query = picked.name;
+                searchInput.value = picked.name;
+                activeCat = 'all';
+                setActivePill();
+                clearBtn.classList.add('show');
+                suggestionsBox.classList.remove('open');
+                render();
+                window.openPlantModal(id);
+              }
+            });
+          });
+        }
+        suggestionsBox.classList.add('open');
+      }
+
       function render() {
         const list = window.FG_DATA.plants.filter(p => {
           const catOk = activeCat === 'all' || p.category === activeCat;
-          const q = query.trim().toLowerCase();
-          const qOk = !q || p.name.toLowerCase().includes(q) || p.botanical.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q);
-          return catOk && qOk;
+          return catOk && matchesQuery(p, query);
         });
 
-        countEl.textContent = `Showing ${list.length} of ${window.FG_DATA.plants.length} varieties`;
+        clearBtn.classList.toggle('show', query.trim().length > 0);
+        const qLabel = query.trim() ? ` matching "${query.trim()}"` : '';
+        countEl.textContent = `Showing ${list.length} of ${window.FG_DATA.plants.length} varieties${qLabel}`;
 
         if (!list.length) {
           grid.innerHTML = `
             <div class="empty-state">
               <div style="font-size:2.4rem;margin-bottom:8px">🌱</div>
               <h3 style="font-family:var(--font-serif);font-size:1.8rem;margin-bottom:6px">No matching plants found</h3>
-              <p style="color:var(--fg-muted);margin-bottom:18px">Try clearing your search or contact us for custom Kadiyam sourcing.</p>
-              <button type="button" class="btn btn-primary btn-sm" id="resetFilterBtn">Reset Filters</button>
+              <p style="color:var(--fg-muted);margin-bottom:18px">Try another keyword (like <em>Palm</em>, <em>Ficus</em>, <em>Flower</em>, <em>Mango</em>) or ask us to source it from Kadiyam.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="resetFilterBtn">Show All Plants</button>
             </div>
           `;
           document.getElementById('resetFilterBtn')?.addEventListener('click', () => {
-            activeCat = 'all'; query = ''; searchInput.value = ''; setActivePill(); render();
+            activeCat = 'all'; query = ''; searchInput.value = ''; setActivePill(); renderSuggestions(); render();
           });
           return;
         }
 
-        grid.innerHTML = list.map((p, i) => window.buildPlantCard(p, (i % 3) * 70)).join('');
+        grid.innerHTML = list.map((p, i) => window.buildPlantCard(p, (i % 3) * 55)).join('');
         window.refreshFGReveals?.();
       }
 
@@ -128,9 +215,50 @@
         });
       });
 
+      quickTags.forEach(tag => {
+        tag.addEventListener('click', () => {
+          query = tag.dataset.quick;
+          searchInput.value = query;
+          activeCat = 'all';
+          setActivePill();
+          suggestionsBox.classList.remove('open');
+          render();
+          document.getElementById('catalogCount').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
       searchInput.addEventListener('input', e => {
         query = e.target.value;
+        if (query.trim() && activeCat !== 'all') {
+          activeCat = 'all';
+          setActivePill();
+        }
+        renderSuggestions();
         render();
+      });
+
+      searchInput.addEventListener('focus', () => {
+        if (query.trim()) renderSuggestions();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        query = '';
+        searchInput.value = '';
+        renderSuggestions();
+        render();
+        searchInput.focus();
+      });
+
+      goBtn.addEventListener('click', () => {
+        suggestionsBox.classList.remove('open');
+        render();
+        document.getElementById('catalogCount').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.plant-search-combo')) {
+          suggestionsBox.classList.remove('open');
+        }
       });
 
       setActivePill();
